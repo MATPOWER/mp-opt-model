@@ -6,6 +6,10 @@ since version 5.0
 -----------------
 
 #### 12/21/26
+  - When calling `miqps_master()`, or a solver-specific equivalent, with the
+    pricing stage enabled _(default)_, the solution (`x` and `f`) returned is
+    now the one from pricing stage, since it is consistent with the prices
+    in `lambda` and may be superior to the solution from the integer stage.
   - Remove use of `price_stage_warn_tol` option for `miqps_master()` and
     friends. These warnings have been removed completely, making this option
     obsolete.

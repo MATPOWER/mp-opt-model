@@ -351,6 +351,8 @@ if mi && eflag == 1 && (~isfield(opt, 'skip_prices') || ~opt.skip_prices)
             error('miqps_ot: EXITFLAG from price computation stage = %d', eflag_);
         end
         output.price_stage = output_;
+        x = x_;
+        f = f_;
     %     output_
     %     output_.message
     end

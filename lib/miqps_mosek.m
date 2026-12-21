@@ -513,5 +513,7 @@ if mi && eflag == 1 && (~isfield(p.opt, 'skip_prices') || ~p.opt.skip_prices)
             error('miqps_mosek: EXITFLAG from price computation stage = %d', eflag_);
         end
         output.price_stage = output_;
+        x = x_;
+        f = f_;
     end
 end

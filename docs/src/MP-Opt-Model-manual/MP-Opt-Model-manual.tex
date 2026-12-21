@@ -7013,7 +7013,7 @@ The \href{https://matpower.org/docs/MP-Opt-Model-manual-5.1.pdf}{\mpom{} 5.1 Use
 
 \subsubsection*{Other Changes}
 \begin{itemize}
-\item
+\item When calling \code{miqps\_master()}, or a solver-specific equivalent, with the pricing stage enabled \emph{(default)}, the solution (\code{x} and \code{f}) returned is now the one from pricing stage, since it is consistent with the prices in \code{lambda} and may be superior to the solution from the integer stage.
 
 \end{itemize}
 
