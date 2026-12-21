@@ -5,6 +5,11 @@ Change history for MP-Opt-Model
 since version 5.0
 -----------------
 
+#### 12/21/26
+  - Remove use of `price_stage_warn_tol` option for `miqps_master()` and
+    friends. These warnings have been removed completely, making this option
+    obsolete.
+
 #### 11/13/26
   - Minor tweaks to avoid warnings and test failures with HiGHS 1.16.1 and
     Gurobi 14.x.
