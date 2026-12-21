@@ -6,6 +6,11 @@ since version 5.0
 -----------------
 
 #### 12/21/26
+  - Add `mip_dual_bound` and `mip_gap_abs` fields to `output` return value for
+    `miqps_gurobi()`, `miqps_highs()` and `miqps_ot()` (`miqps_highs()` already
+    includes `mip_dual_bound`) to provide a common method to access the dual
+    bound and absolute MIP gap, respectively, for the solution of
+    `miqps_master()` for solvers that provide it.
   - When calling `miqps_master()`, or a solver-specific equivalent, with the
     pricing stage enabled _(default)_, the solution (`x` and `f`) returned is
     now the one from pricing stage, since it is consistent with the prices

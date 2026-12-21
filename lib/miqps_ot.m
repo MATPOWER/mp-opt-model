@@ -330,7 +330,13 @@ else
 end
 
 if mi && eflag == 1
-    output.mip_gap = output.relativegap;
+    if isfield(output, 'relativegap')
+        output.mip_gap = output.relativegap;
+    end
+    if isfield(output, 'absolutegap')
+        output.mip_gap_abs = output.absolutegap;
+        output.mip_dual_bound = f - output.mip_gap_abs;
+    end
 end
 if mi && eflag == 1 && (~isfield(opt, 'skip_prices') || ~opt.skip_prices)
     if length(intcon) < nx  %% still have some free variables
@@ -351,6 +357,11 @@ if mi && eflag == 1 && (~isfield(opt, 'skip_prices') || ~opt.skip_prices)
             error('miqps_ot: EXITFLAG from price computation stage = %d', eflag_);
         end
         output.price_stage = output_;
+        if f ~= f_ && isfield(output, 'mip_dual_bound')
+            %% update gap
+            output.mip_gap_abs = f_ - output.mip_dual_bound;
+            output.mip_gap = abs(output.mip_gap_abs / f_);
+        end
         x = x_;
         f = f_;
     %     output_

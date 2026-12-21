@@ -419,6 +419,9 @@ lambda = struct( ...
     'upper', lam_upper ...
 );
 
+if mi && isfield(output, 'mip_dual_bound')
+   output.mip_gap_abs = abs(f - output.mip_dual_bound);
+end
 if mi && eflag == 1 && (~isfield(opt, 'skip_prices') || ~opt.skip_prices)
     k = find(vtype == 'I' | vtype == 'B' | vtype == 'N' | ...
                 (vtype == 'S' & x == 0));
@@ -438,6 +441,12 @@ if mi && eflag == 1 && (~isfield(opt, 'skip_prices') || ~opt.skip_prices)
             error('miqps_highs: EXITFLAG from price computation stage = %d', eflag_);
         end
         output.price_stage = output_;
+        if f ~= f_ && isfield(output, 'mip_dual_bound')
+            %% update gap
+            output.mip_gap_original = output.mip_gap;
+            output.mip_gap_abs = f_ - output.mip_dual_bound;
+            output.mip_gap = abs(output.mip_gap_abs / f_);
+        end
         x = x_;
         f = f_;
     end
