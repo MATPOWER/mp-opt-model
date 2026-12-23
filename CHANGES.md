@@ -5,6 +5,9 @@ Change history for MP-Opt-Model
 since version 5.0
 -----------------
 
+#### 12/22/26
+  - Fix fatal error with infeasible problems with lazy constraints. 
+
 #### 12/21/26
   - Add `mip_dual_bound` and `mip_gap_abs` fields to `output` return value for
     `miqps_gurobi()`, `miqps_highs()` and `miqps_ot()` (`miqps_highs()` already
